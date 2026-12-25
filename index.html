@@ -19,14 +19,14 @@
     <p class="mind">개인이 만든 비공식 모드입니다. <a href="#faq">자주 묻는 질문</a></p>
     <figure class="hud">
       <picture>
-      <source media="(max-width: 389px)" srcset="img/hud-s.webp, img/hud-s@2x.webp 2x, img/hud-s@3x.webp 3x" width="286" height="276">
-      <source media="(max-width: 599px)" srcset="img/hud-m.webp, img/hud-m@2x.webp 2x, img/hud-m@3x.webp 3x" width="350" height="337">
-      <img src="img/hud.webp" srcset="img/hud@2x.webp 2x" width="486" height="466" alt="Diver HUD의 예시. 조준점 양옆에 체력과 스태미나를 나타내는 두 호, 그 오른쪽 아래에 남은 탄 32발과 예비 탄창 5개, 맨 아래에 무기와 수류탄 3개, 각성제 4개, 스트라타젬 네 칸이 있다.">
+      <source media="(max-width: 389px)" srcset="img/hud-s.webp, img/hud-s@2x.webp 2x, img/hud-s@3x.webp 3x" width="286" height="296">
+      <source media="(max-width: 599px)" srcset="img/hud-m.webp, img/hud-m@2x.webp 2x, img/hud-m@3x.webp 3x" width="350" height="361">
+      <img src="img/hud.webp" srcset="img/hud@2x.webp 2x" width="486" height="498" alt="Diver HUD의 예시. 조준점 양옆에 체력과 스태미나를 나타내는 두 호, 그 오른쪽 아래에 남은 탄 32발과 예비 탄창 5개, 그 아래에 무기와 수류탄 3개, 각성제 4개, 스트라타젬 네 칸이 있고, 맨 아래에 재보급 막대와 배낭의 남은 개수가 있다.">
     </picture>
       <figcaption>
         <span class="arcs"><b>체력과 스태미나</b>바뀔 때 나타났다가 접힙니다</span>
         <span class="ammo"><b>탄약 위성</b>남은 탄과 예비 탄창</span>
-        <span class="main"><b>메인 패널</b>무기, 수류탄, 각성제, 스트라타젬 네&nbsp;칸</span>
+        <span class="main"><b>메인 패널</b>무기, 수류탄, 각성제, 스트라타젬 네&nbsp;칸, 재보급과&nbsp;배낭</span>
       </figcaption>
     </figure>
   </div>
@@ -34,7 +34,7 @@
     <h2 class="off">설치</h2>
     <div class="take">
       <a class="get" href="https://github.com/OO-blep/Diver-HUD/releases/latest/download/Diver-HUD-Setup.exe">설치 구성기 받기</a>
-      <p>1.5.56 · r902<br>Windows용</p>
+      <p>1.5.62 · r908<br>Windows용</p>
       <p class="also"><a href="#helper">스크린&nbsp;헬퍼</a>(선택)도<br>여기서 저장합니다</p>
     </div>
     <ol class="steps">
@@ -144,18 +144,18 @@
         <h3>쓸 때 <small>프리셋 기본</small></h3>
         <p>임무에서 스트라타젬 목록을 잠깐 열어 두면, 화면에 나온 남은 시간을 읽어 HUD 네&nbsp;칸의 쿨다운을 맞춥니다. 재보급 시간과 배낭 정보도 확인합니다.</p>
         <div class="pic"><picture>
-            <source media="(max-width: 389px)" srcset="img/with-m.webp, img/with-m@2x.webp 2x, img/with-m@3x.webp 3x" width="235" height="144">
-            <source media="(max-width: 599px)" srcset="img/with-m.webp, img/with-m@2x.webp 2x, img/with-m@3x.webp 3x" width="235" height="144">
-            <img src="img/with.webp" srcset="img/with@2x.webp 2x" width="380" height="235" alt="스크린 헬퍼를 쓸 때의 메인 패널 예시. 무기, 수류탄 3개, 각성제 4개 아래에 스트라타젬 네 칸이 있고, 왼쪽에 재보급 게이지가 세로로 서 있다.">
+            <source media="(max-width: 389px)" srcset="img/with-m.webp, img/with-m@2x.webp 2x, img/with-m@3x.webp 3x" width="201" height="208">
+            <source media="(max-width: 599px)" srcset="img/with-m.webp, img/with-m@2x.webp 2x, img/with-m@3x.webp 3x" width="201" height="208">
+            <img src="img/with.webp" srcset="img/with@2x.webp 2x" width="325" height="341" alt="스크린 헬퍼를 쓸 때의 메인 패널 예시. 무기, 수류탄 3개, 각성제 4개 아래에 스트라타젬 네 칸이 있고, 그 아래 판에 재보급 막대와 배낭의 남은 개수가 두 줄로 있다.">
           </picture></div>
       </div>
       <div class="without">
         <h3>쓰지 않을 때 <small>프리셋 기본 (도우미 X)</small></h3>
-        <p>없어도 HUD는 작동합니다. <b>F7&nbsp;→ 화면&nbsp;구성 → 프리셋</b>에서 고르면 네 칸과 게이지가 꺼집니다.</p>
+        <p>없어도 HUD는 작동합니다. <b>F7&nbsp;→ 화면&nbsp;구성 → 프리셋</b>에서 고르면 네 칸과 재보급 줄이 꺼집니다.</p>
         <div class="pic"><picture>
             <source media="(max-width: 389px)" srcset="img/without-m.webp, img/without-m@2x.webp 2x, img/without-m@3x.webp 3x" width="201" height="91">
             <source media="(max-width: 599px)" srcset="img/without-m.webp, img/without-m@2x.webp 2x, img/without-m@3x.webp 3x" width="201" height="91">
-            <img src="img/without.webp" srcset="img/without@2x.webp 2x" width="325" height="149" alt="스크린 헬퍼를 쓰지 않을 때의 메인 패널 예시. 무기와 수류탄 3개, 각성제 4개만 있고 스트라타젬 칸과 재보급 게이지는 없다.">
+            <img src="img/without.webp" srcset="img/without@2x.webp 2x" width="325" height="149" alt="스크린 헬퍼를 쓰지 않을 때의 메인 패널 예시. 무기와 수류탄 3개, 각성제 4개만 있고 스트라타젬 칸과 그 아래의 재보급, 배낭 줄은 없다.">
           </picture></div>
       </div>
     </div>
@@ -227,7 +227,7 @@
 </main>
 
 <footer>
-  <p>Diver HUD 1.5.56 · r902</p>
+  <p>Diver HUD 1.5.62 · r908</p>
   <p>Arrowhead Game Studios와 관계없는 개인 제작 모드입니다. 그림은 실제 HUD 코드로 그린 예시입니다. 글꼴은 <a href="font/LICENSE.txt">Pretendard를 줄인 것</a>입니다.</p>
 </footer>
 
