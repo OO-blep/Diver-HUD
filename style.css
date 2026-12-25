@@ -1,58 +1,38 @@
 @font-face { font-family: "Diver HUD Sans"; font-weight: 400; font-display: swap; src: url("font/DiverHUDSans-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Diver HUD Sans"; font-weight: 600; font-display: swap; src: url("font/DiverHUDSans-SemiBold.woff2") format("woff2"); }
 
-/* 색과 농도는 HUD의 값이다: 흰색 (244,246,240), 노랑 (255,230,0), 판 검정 126/255, 판 뒤 흐림 10에 채도 .5 */
+/* 단색 바탕 한 장. 노랑은 누를 것과 지금 고른 것에만, 꺾쇠는 설치 칸과 F7 값에만 쓴다 */
 :root {
-  --white: rgb(244 246 240);
-  --read: rgb(244 246 240 / .8);      /* 설명 */
-  --half: rgb(244 246 240 / .56);    /* 보조: 번호, "기본" */
-  --rule: rgb(244 246 240 / .26);    /* 구분선 */
-  --yellow: rgb(255 230 0);          /* 받기 단추와 지금 가리킨 것 */
-  --dark: rgb(0 0 0 / .494);         /* HUD 판의 농도 126/255 */
-  --ground: #0a0e11;
-  --edge: 56px;
-  --side: 486px;                     /* 1440p에서 HUD 세 부분이 차지하는 폭 */
-  --body: 1096px;                    /* 설명의 두 칸: 532 + 32 + 532 */
-  --cols: repeat(2, minmax(0, 1fr));
-  --nav: 200px;                      /* 분류와 받기 단추의 폭. 그래서 판 번호와 첫 칸이 한 줄에 선다 */
-  --pad: 16px;
-  --gap: 17px;
-  --aisle: 32px;
-  --land: url("img/land.webp");
-  --sun: 0px;                        /* 풍경을 옆으로 옮긴다: 해가 글이 없는 하늘에 오게 */
-  --rise: 0px;                       /* 낮은 창에서는 장면째 끌어올려 설치 네 단계가 접히지 않게 */
-  --haze: 0;                         /* 그 아래 땅도 그만큼 */
-  --dusk: 0;                         /* 하늘에 글이 많은 좁은 창에서는 하늘을 더 가라앉힌다 */
+  --ground: #15191c;
+  --panel: #0c0f11;
+  --white: #f4f6f0;
+  --text: #cdd0cc;      /* 본문. 바탕과의 대비 11:1 */
+  --soft: #9da2a1;      /* 번호와 덧붙이는 말. 대비 6.8:1 */
+  --rule: #3a4044;
+  --yellow: #ffe600;
+  --edge: 40px;
+  --aisle: 64px;
 }
-
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ground); }
-body { position: relative; margin: 0; overflow-x: clip; color: var(--white); font: 400 17px/26px "Diver HUD Sans", "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
-/* 이어진 풍경 한 장. 위 끝은 하늘, 아래로 갈수록 발밑이다. 지평선은 첫 화면 조준점의 높이다 */
-body::before { content: ""; position: absolute; z-index: -1; inset: 0; max-height: 4300px; background: linear-gradient(rgb(10 14 17 / var(--dusk)) 420px, rgb(10 14 17 / var(--haze)) 700px), var(--land) calc(50% + var(--sun)) calc(0px - var(--rise)) / max(2560px, 100%) auto no-repeat; }
-h1, h2, h3, p, ol, dl, dd, figure { margin: 0; padding: 0; }
-ol { list-style: none; }
-h1, h2, h3, b, dt { font-weight: 600; }
-h1 { margin-left: -2.5px; font-size: 44px; line-height: 44px; letter-spacing: -.03em; }
-h2 { font-size: 24px; line-height: 32px; letter-spacing: -.02em; }
-h3, dt { font-size: 20px; line-height: 28px; letter-spacing: -.02em; }
-small { font-size: 17px; line-height: 0; font-weight: 400; letter-spacing: 0; color: rgb(244 246 240 / .64); }
-b { color: var(--white); }
+body { max-width: 1240px; margin: 0 auto; padding: 0 var(--edge); color: var(--text); font: 400 18px/30px "Diver HUD Sans", "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing: -.005em; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3, b, dt { color: var(--white); font-weight: 600; }
+h1 { margin: -10px 0 0 -4px; font-size: 76px; line-height: 80px; letter-spacing: -.035em; }
+h2 { font-size: 32px; line-height: 44px; letter-spacing: -.025em; }
+h3 { font-size: 21px; line-height: 32px; letter-spacing: -.015em; }
+small { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--soft); }
 img { display: block; }
 p, li, dd { text-wrap: pretty; }
-a { color: var(--white); text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--half); }
-a:hover, a:focus-visible { text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
+a { color: var(--white); text-underline-offset: 6px; text-decoration-thickness: 1px; text-decoration-color: var(--soft); }
+a:hover { text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 .off { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* 2배 화면에는 2배로 그린 풍경. 휴대폰은 받을 양을 줄이려고 1배를 쓴다 */
-@media (min-width: 760px) and (min-resolution: 1.5dppx) { :root { --land: url("img/land@2x.webp"); } }
-
-/* 판과 꺾쇠. 판은 고르거나 따라 하는 목록에만 쓴다: 설치 순서, 분류, F7 값과 그 그림, 안 될 때. 나머지는 풍경 위에 그대로 */
-.frame, .blur { backdrop-filter: blur(10px) saturate(.5); -webkit-backdrop-filter: blur(10px) saturate(.5); }
-.frame { position: relative; background: var(--dark); }
-.frame::before, .cell::before {
-  --c: rgb(244 246 240 / .85); --a: 18px; --t: 2px;
+.frame { position: relative; background: var(--panel); }
+.frame::before {
+  --c: var(--white); --a: 18px; --t: 2px;
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
     linear-gradient(var(--c) 0 0) 0 0 / var(--a) var(--t), linear-gradient(var(--c) 0 0) 0 0 / var(--t) var(--a),
@@ -62,318 +42,151 @@ a:hover, a:focus-visible { text-decoration-color: var(--yellow); text-decoration
   background-repeat: no-repeat;
 }
 
-/* 첫 화면은 게임 화면이다. 조준점(두 호의 가운데)이 쪽의 세로 가운데 줄에 서고, 탄약과 메인 패널은 거기서부터 게임과 같은 거리에 있다.
-   세로줄: 설치 판(56), 판 번호(288), 탄약 판과 메인 패널(852), 오른쪽 끝(1384). 아래의 분류와 두 칸이 이 줄을 그대로 이어받는다 */
-.top { position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr) var(--side); column-gap: var(--aisle); min-height: calc(900px - var(--rise)); padding: 52px var(--edge) 56px; }
-.name { grid-column: 1; grid-row: 1; justify-self: start; }
-.name p { margin-top: 20px; }
-.name .mind { margin-top: 8px; color: var(--read); }
-.setup { grid-column: 1; grid-row: 2; align-self: end; padding: var(--pad); }
-.hud { grid-column: 2; grid-row: 2; align-self: end; position: relative; width: 486px; height: 466px; }
-.hud picture { position: relative; }
-.blur { position: absolute; }
-.blur.ammo { left: 261px; top: 171px; width: 135px; height: 57px; }
-.blur.mags { left: 404px; top: 171px; width: 57px; height: 57px; }
-.blur.gun { left: 261px; top: 304px; width: 225px; height: 44px; }
-.blur.main { left: 261px; top: 356px; width: 225px; height: 110px; }
-.blur.pack { left: 223px; top: 356px; width: 30px; height: 110px; }
-figcaption span { position: absolute; font-size: 16px; line-height: 24px; white-space: nowrap; }
+/* 첫머리: 왼쪽 헤드라인, 오른쪽 설치 칸 */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 600px; column-gap: var(--aisle); padding: 72px 0; }
+.name { display: flex; flex-direction: column; }
+.name p { margin-top: 24px; font-size: 20px; line-height: 32px; }
+.name .mind { margin-top: 12px; font-size: 18px; line-height: 30px; }
+.hud { position: relative; width: 486px; margin-top: auto; padding-top: 48px; }
+figcaption span { position: absolute; font-size: 16px; line-height: 24px; }
 figcaption b { display: block; font-size: 17px; }
-span.arcs { left: 0; bottom: calc(100% + 8px); }
-span.ammo { left: 261px; bottom: calc(100% - 171px + 8px); }
-span.main { left: 261px; bottom: calc(100% - 304px + 8px); }
+span.arcs { left: 276px; top: calc(48px + 54px); transform: translateY(-50%); }
+span.ammo, span.main { left: 0; text-align: left; transform: translateY(-50%); }
+span.ammo { top: calc(48px + 199px); }
+span.main { top: calc(48px + 384px); width: 196px; }
 
-.take { display: flex; align-items: center; gap: var(--pad); }
-.take p { color: var(--read); font-size: 16px; line-height: 24px; }
-.get { flex: none; width: var(--nav); height: 64px; padding: 20px 0 20px 1px; background: var(--yellow); color: #0a0e11; font-size: 20px; font-weight: 600; line-height: 24px; letter-spacing: -.02em; text-align: center; text-decoration: none; white-space: nowrap; }
+.setup { padding: 24px; }
+.take { display: flex; align-items: center; gap: 20px; }
+.take p { font-size: 16px; line-height: 24px; }
 .take .also { margin-left: auto; }
-.get:hover { background: rgb(255 240 90); }
+.get { flex: none; width: 220px; height: 64px; background: var(--yellow); color: #0c0f11; font-size: 21px; font-weight: 600; line-height: 64px; letter-spacing: -.02em; text-align: center; text-decoration: none; }
+.get:hover { background: #fff06b; }
 .get:focus-visible { outline-color: var(--white); }
-.steps { --box: 80px; --pic: 48px; counter-reset: n; }
-.steps li { position: relative; display: grid; grid-template-columns: var(--box) minmax(0, 1fr); column-gap: var(--pad); margin-top: var(--gap); counter-increment: n; }
-.steps li::before { content: ""; position: absolute; left: calc(var(--box) + var(--pad)); right: 0; top: -9px; height: 1px; background: var(--rule); }
-.steps div { position: relative; align-self: center; padding-left: 24px; }
-.steps h3::before { content: counter(n); position: absolute; left: 0; color: var(--half); }
-.steps p { color: var(--read); }
-.cell { position: relative; display: grid; place-items: center; width: var(--box); height: var(--box); align-self: center; }
-.cell::before { --a: 13px; --t: 1px; }
-.steps li:hover .cell::before, .steps li:focus-within .cell::before { --c: var(--yellow); }
-svg { width: var(--pic); height: var(--pic); fill: rgb(244 246 240 / .92); }
-svg text { font: 600 17px "Diver HUD Sans", sans-serif; text-anchor: middle; fill: #0d1012; letter-spacing: -.02em; }
-svg .key { font-size: 26px; }
-svg .on { fill: var(--white); }
-.steps .aside { color: rgb(244 246 240 / .64); font-size: 16px; }
-.steps .aside b { color: var(--read); }
-.steps .aside + p { margin-top: 8px; }                     /* 순서 이야기와 MDL3 이야기를 가른다 */
+.steps { margin-top: 24px; counter-reset: n; }
+.steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); padding: 19px 0 20px; border-top: 1px solid var(--rule); counter-increment: n; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: counter(n); color: var(--soft); font-size: 21px; font-weight: 600; line-height: 32px; }
+.steps p { margin-top: 4px; }
+.steps p + p { margin-top: 8px; }
 
-/* 설명: 왼쪽에 F7 메뉴처럼 분류, 오른쪽에 같은 폭의 두 칸. 첫 칸은 첫 화면의 판 번호가, 둘째 칸은 탄약 판과 메인 패널이 선 줄에서 시작한다 */
-.guide { display: grid; grid-template-columns: minmax(0, 1fr) var(--body); column-gap: var(--aisle); padding: 48px var(--edge) 56px; }
-nav { align-self: start; padding: 8px; }
-nav a { position: relative; display: block; padding-left: 16px; font-size: 20px; font-weight: 600; line-height: 44px; letter-spacing: -.02em; white-space: nowrap; color: rgb(244 246 240 / .64); text-decoration: none; }
-nav a::before, .pick > a::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; }
-nav a:is(.on, :hover, :focus-visible) { color: var(--yellow); }
-nav a:is(.on, :hover)::before { background: var(--yellow); }
-nav:has(a:hover) a.on:not(:hover) { color: var(--white); }                /* 가리키는 동안 노란 것은 가리킨 하나뿐이다 */
-nav:has(a:hover) a.on:not(:hover)::before { background: var(--half); }
-nav a:focus-visible, .pick > a:focus-visible { outline-offset: -2px; }
-section { scroll-margin-top: 48px; }
-.body > section + section { margin-top: 104px; }
-.body p, .body li, dd { color: var(--read); }
-.body h3 { color: var(--white); }
-h2 + .lead, h3 + p { margin-top: 4px; }
-.two { display: grid; grid-template-columns: var(--cols); column-gap: var(--aisle); margin-top: 16px; }
+/* 목차와 장의 번호는 같다 */
+.toc { padding: 40px 0 34px; border-top: 1px solid var(--rule); }
+.toc h2 { font-size: 24px; line-height: 32px; }
+.toc ol { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--aisle); margin-top: 16px; }
+.toc a { display: flex; column-gap: 16px; padding: 14px 0 15px; border-bottom: 1px solid var(--rule); font-size: 20px; font-weight: 600; line-height: 30px; letter-spacing: -.015em; text-decoration: none; }
+.toc li:nth-child(3n) a { border-bottom: 0; }
+.toc i { flex: none; width: 16px; color: var(--soft); font-style: normal; }
+.toc a:hover, .toc a:hover i { color: var(--yellow); }
 
-/* 그림: 판 없이 풍경 위에 그대로 */
-.shot { position: relative; }
-.pic { position: relative; width: fit-content; }
-.pic picture { position: relative; display: block; }
-.pic .blur { left: 0; top: 0; }
-#squad .blur { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.tiles .blur { width: 480px; height: 98px; }
-.tiles .band { top: 104px; height: 78px; }
-.host .blur { width: 404px; height: 97px; }
-.host .low { top: 194px; }
-.host .band { top: 297px; height: 78px; }
-.with .blur { left: 56px; top: 76px; width: 324px; height: 159px; }
-.with .gauge { left: 0; width: 44px; }
-.with .upper { top: 0; height: 64px; }
-.without .blur { top: 76px; width: 324px; height: 73px; }
-.without .upper { top: 0; height: 64px; }
-/* 3번 타일의 안내: 글에서 내려온 선이 빈 두 칸 사이의 위 8px에서 멎는다 */
-.tiles .note { position: relative; margin-bottom: 40px; }
-.tiles .note::before { content: ""; position: absolute; left: 279px; top: calc(100% + 8px); width: 3px; height: 24px; background: linear-gradient(var(--white) 0 0) 0 100% / 3px 3px no-repeat, linear-gradient(rgb(244 246 240 / .5) 0 0) 1px 0 / 1px 100% no-repeat; }
-/* 비운 자리: F7 미리보기처럼 그 자리에 글을 넣는다 */
-.host .note { position: absolute; left: 0; transform: translateY(-50%); text-align: center; }
-.host .note { top: 145.5px; width: 404px; }
-.why { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin-top: 8px; }
-.why dt { font-size: 17px; line-height: 26px; letter-spacing: -.01em; }
+main > section { padding: 63px 0 72px; border-top: 1px solid var(--rule); }
+main > section > h2 { display: flex; column-gap: 20px; }
+h2 i { flex: none; color: var(--soft); font-style: normal; }
+h2 small { align-self: center; padding-top: 4px; margin-left: -8px; }
+.lead { max-width: 760px; margin-top: 12px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--aisle); margin-top: 40px; }
+.two h3 + * { margin-top: 8px; }
+.run { margin-top: 64px; }
 
-/* F7 값: 줄을 고르면 옆 그림이 바뀐다. 목록과 그림은 높이가 같다 */
-.picks { width: 532px; margin: 16px 0 0; padding: 8px; list-style: none; }        /* 줄의 면과 막대는 판의 변과 꺾쇠에 닿지 않는다 */
-.pick > a { position: relative; display: flex; justify-content: space-between; height: 36px; padding: 0 15px 0 16px; font-size: 19px; line-height: 36px; text-decoration: none; }
-.pick > a::before { top: 4px; bottom: 4px; }
-.pick { scroll-margin-top: 360px; }             /* 스크립트 없이 줄을 눌러도 목록이 창 안에 남는다 */
-.pick:is(.on, :hover, :target) > a { background: rgb(244 246 240 / .125); }
-.pick:is(.on, :hover, :target) > a::before { background: var(--yellow); }
-.picks:has(.pick:hover) .pick:not(:hover) > a, html:not(.js) .picks:has(:target) .pick:not(:target, :hover) > a,
-.picks:has(.pick:hover) .pick:not(:hover) > a::before, html:not(.js) .picks:has(:target) .pick:not(:target, :hover) > a::before { background: none; }
-.box { position: absolute; left: calc(100% + var(--aisle)); top: 0; width: 532px; height: 376px; background: #090b0d; visibility: hidden; }
-.pick:is(.on, :target) .box { visibility: visible; }
-.pick:target .box { z-index: 1; }
-.pick:hover .box { visibility: visible; z-index: 2; }
+/* 견주는 두 칸은 이름, 글, 그림, 고르는 까닭의 줄이 서로 맞는다 */
+.pics > div { display: grid; grid-row: 1 / span 4; grid-template-rows: subgrid; align-content: start; }
+.pics .pic { position: relative; width: fit-content; margin-top: 24px; }
+.note { font-size: 16px; line-height: 26px; }
+.tiles .note { margin-top: 16px; }
+.host .note { position: absolute; left: 0; top: 145.5px; width: 404px; text-align: center; transform: translateY(-50%); }
+.why { margin-top: 24px; }
+.why div { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding: 11px 0 12px; border-top: 1px solid var(--rule); }
 
-/* 이름-설명 줄. 구분선은 설명 쪽에만 짧게 */
-.rows { margin-top: 16px; padding: 0; list-style: none; }
-.rows li { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--aisle); }
-.rows li > * { grid-column: 2; margin: 0; }
-.rows li > h3 { grid-column: 1; grid-row: 1 / span 9; }
-.rows li + li { margin-top: 17px; }
-.rows li + li::before { content: ""; position: absolute; left: calc(50% + var(--aisle) / 2); right: 0; top: -9px; height: 1px; background: var(--rule); }
-.plain { counter-reset: n; margin-top: 8px; }
-.shot + .plain { margin-top: 16px; }
-.plain li { position: relative; padding-left: 24px; counter-increment: n; }
-.plain li + li { margin-top: 8px; }
-.plain li::before { content: counter(n); position: absolute; left: 0; color: var(--half); font-weight: 600; }
+/* F7 값: 줄을 고르면 옆 그림이 바뀐다 */
+.values { display: grid; grid-template-columns: minmax(0, 1fr) 532px; column-gap: var(--aisle); margin-top: 32px; }
+.picks { position: relative; }
+.pick > a { position: relative; display: flex; justify-content: space-between; padding: 8px 16px 9px; border-bottom: 1px solid var(--rule); color: var(--text); line-height: 30px; text-decoration: none; }
+.pick:first-child > a { border-top: 1px solid var(--rule); }
+.pick.on > a, .pick > a:hover { background: #22282c; color: var(--white); }
+.pick.on > a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--yellow); }
+.box { position: absolute; left: calc(100% + var(--aisle)); top: 0; width: 532px; height: 481px; visibility: hidden; }
+.pick.on .box { visibility: visible; }
 
-/* 스크린 헬퍼: 맞출 값은 이름과 값만 있는 줄. 판 없이 F7 목록과 같은 줄 높이 */
-.run { margin-top: 32px; }
-.set { margin-top: 3px; }
-.set div { display: flex; justify-content: space-between; column-gap: 16px; padding: 5px 0; }
-.set div + div { border-top: 1px solid var(--rule); }
-.set dt { color: var(--read); font-size: 17px; font-weight: 400; line-height: 26px; letter-spacing: -.01em; }
+.plain { counter-reset: n; }
+.plain li { position: relative; padding-left: 28px; counter-increment: n; }
+.plain li + li { margin-top: 10px; }
+.plain li::before { content: counter(n); position: absolute; left: 0; color: var(--soft); font-weight: 600; }
+.set div { display: flex; justify-content: space-between; column-gap: 16px; padding: 8px 0 9px; border-bottom: 1px solid var(--rule); }
+.set div:first-child { border-top: 1px solid var(--rule); }
+.set dt { color: var(--text); font-weight: 400; }
 .set dd { color: var(--white); font-weight: 600; }
-.fine { margin-top: 8px; font-size: 16px; line-height: 24px; }
-.body .fine { color: rgb(244 246 240 / .64); }
+.two h3 + .set { margin-top: 12px; }
+.fine { margin-top: 12px; color: var(--soft); font-size: 16px; line-height: 26px; }
 
-footer { display: grid; grid-template-columns: var(--cols); column-gap: var(--aisle); margin-top: 104px; font-size: 16px; line-height: 24px; }
+/* 물음과 답: 이름은 왼쪽, 글은 오른쪽 */
+.rows { margin-top: 32px; }
+.rows li { display: grid; grid-template-columns: 360px minmax(0, 1fr); column-gap: var(--aisle); padding: 21px 0 22px; border-top: 1px solid var(--rule); }
+.rows li:last-child { padding-bottom: 0; }
+.rows li > * { grid-column: 2; }
+.rows li > h3 { grid-column: 1; grid-row: 1 / span 9; }
+.rows li > p { padding-top: 1px; }
+.rows li > p + p { margin-top: 8px; }
 
-/* 분류가 왼쪽에 붙어 따라오는 폭 */
-@media (min-width: 1000px) {
-  nav.frame { position: sticky; top: 48px; }
-  .rows { padding: 19px 24px; }                       /* 글의 왼쪽은 F7 값의 줄과 같다 */
-}
-/* 두 칸이 다 들어가는 폭. 그림이 위, 이름과 글이 아래: 장의 이름이 낮은 그림 위의 자리를 쓴다 */
-@media (min-width: 1280px) {
-  #squad { display: grid; grid-template: auto auto 1fr auto auto auto / var(--cols); column-gap: var(--aisle); }
-  #squad .pics, #squad .pics > div { display: contents; }
-  #squad :is(h2, .lead) { grid-column: 1; }
-  #squad .host > * { grid-column: 2; }
-  #squad .tiles .shot { grid-area: 3 / 1; align-self: end; }
-  #squad .host .shot { grid-area: 1 / 2 / 4; }
-  #squad .pics h3 { grid-row: 4; margin-top: 16px; }
-  #squad .pics > div > p { grid-row: 5; }
-  .why { grid-row: 6; align-self: start; }
-  #helper .pics > div { display: grid; grid-row: 1 / 4; grid-template-rows: subgrid; }
-  #helper .shot { grid-row: 1; align-self: end; }
-  #helper .pics h3 { grid-row: 2; margin-top: 16px; }
-  #helper .pics > div > p { grid-row: 3; }
-  .rows li { grid-template-columns: 247px minmax(0, 1fr); }     /* 1400부터는 설명이 첫 화면의 HUD가 시작하는 줄에 선다 */
-  .rows li + li::before { left: 279px; }
-}
-@media (min-width: 1366px) {
-  :root { --edge: round(down, calc(50% - 664px), 1px); }
-  .top, .guide { padding-right: calc(100% - var(--edge) - var(--nav) - 1128px); }
-  .guide { grid-template-columns: var(--nav) var(--body); }
-}
-/* 게임과 같은 자리가 다 들어가는 폭: 조준점이 창의 한가운데다 */
-@media (min-width: 1400px) {
-  :root { --note: 275px; }                /* 1440p에서 조준점은 HUD 그림의 왼쪽에서 129. 그 점이 창의 한가운데에 온다 */
-  .top { grid-template-columns: minmax(0, 1fr) var(--side) var(--note); }
-  /* F7 메뉴 미리보기의 안내선: 점은 HUD 곁에, 선 끝에 글. 셋 다 오른쪽 세로줄에서 읽힌다 */
-  figcaption span.arcs, figcaption span.ammo, figcaption span.main { left: 518px; bottom: auto; transform: translateY(-50%); }
-  figcaption span.arcs { --from: 260px; top: 54px; }
-  figcaption span.ammo { --from: 469px; top: 199.5px; }
-  figcaption span.main { --from: 494px; top: 387px; width: 275px; white-space: normal; }
-  figcaption span::before { content: ""; position: absolute; right: calc(100% + 8px); top: calc(50% - .5px); width: calc(510px - var(--from)); height: 1px; background: linear-gradient(var(--white) 0 0) 0 0 / 3px 1px no-repeat, rgb(244 246 240 / .5); }
-  figcaption span::after { content: ""; position: absolute; right: calc(100% + 8px + 510px - var(--from) - 3px); top: calc(50% - 1.5px); width: 3px; height: 3px; background: var(--white); }
-}
-/* 낮은 창: 장면째 끌어올리고, 소개 글을 이름의 오른쪽(판 번호와 같은 줄)에 세워 네 단계가 접히지 않게 한다 */
-@media (min-width: 1180px) and (max-height: 860px) {
-  :root { --rise: 106px; }
-  .top { padding-top: 32px; row-gap: 24px; }
-  .name { grid-column: 1 / -1; display: grid; grid-template-columns: 232px auto; }
-  .name h1 { grid-row: 1 / span 2; }
-  .name p { grid-column: 2; margin-top: 0; }
-  .name .mind { margin-top: 4px; }
-  .steps .aside + p { margin-top: 0; }
-}
-/* 더 낮고 넓은 창(1536x730 따위): 위와 이름 아래를 조금씩 줄여 설치 판의 아래 꺾쇠까지 한 화면에 든다 */
-@media (min-width: 1400px) and (max-height: 760px) {
-  :root { --rise: 130px; }
-  .top { padding-top: 16px; row-gap: 16px; }
-}
+footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 16px; line-height: 26px; }
+footer a { color: var(--text); }
 
-@media (max-width: 1399px) { :root { --sun: 324px; --dusk: .3; } }
-@media (min-width: 1366px) and (max-width: 1399px) { :root { --nav: 168px; --edge: round(down, calc(50% - 648px), 1px); } }
-@media (max-width: 1279px) { :root { --haze: .4; } }              /* 한 줄기로 길어지면 글이 밝은 마루를 지난다 */
-@media (min-width: 1180px) and (max-width: 1399px) and (max-height: 860px) { :root { --rise: 140px; --sun: 0px; } }
-/* 조금 좁은 폭: 첫 칸은 분대 그림의 폭(480). F7은 그림의 폭을 지키고 목록을 좁힌다 */
-@media (max-width: 1365px) {
-  :root { --body: minmax(0, 1fr); --cols: 480px minmax(0, 1fr); }
-  .guide { grid-template-columns: var(--nav) var(--body); }
-  .picks { width: calc(100% - 564px); }
+@media (max-width: 1239px) {
+  :root { --aisle: 48px; }
+  .top { grid-template-columns: minmax(0, 1fr); row-gap: 48px; padding: 56px 0; }
+  .name { display: grid; grid-template: auto auto auto 1fr / minmax(0, 1fr) auto; column-gap: 32px; }
+  .name > * { grid-column: 1; }
+  .hud { grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 0; }
+  span.arcs { top: 54px; } span.ammo { top: 199px; } span.main { top: 384px; }
+  .values { grid-template-columns: minmax(0, 1fr); padding-bottom: 513px; }
+  .box { left: 0; top: calc(100% + 32px); }
+  .rows li { grid-template-columns: 280px minmax(0, 1fr); }
 }
-/* 분류 옆에 한 칸만 들어가는 폭: 견주는 것은 위아래로, F7 그림은 목록 아래로 */
-@media (max-width: 1279px) {
-  :root { --cols: repeat(2, minmax(0, 1fr)); }
-  .run { margin-top: 48px; }
-  .picks { width: 532px; }
-  .pics { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
-  .shot { margin-top: 16px; }
-  #values { padding-bottom: 392px; }
-  .shot + .why { margin-top: 16px; }
-  .box { left: 0; top: calc(100% + 16px); }
-  .rows li { grid-template-columns: 240px minmax(0, 1fr); }
-  .rows li + li::before { left: calc(240px + var(--aisle)); }
-}
-@media (max-width: 1179px) {
-  :root { --sun: 350px; --dusk: .5; }
-  .top { grid-template-rows: auto auto; row-gap: 32px; min-height: 0; }
-  .name { align-self: center; }
-  .hud { grid-row: 1; margin-top: 56px; }
-  .setup { grid-column: 1 / -1; }
-}
-/* 분류가 따라오지 않는 폭: 설치 판 아래에 한 번 놓인다 */
-@media (max-width: 999px) {
-  :root { --edge: 40px; --side: 350px; --aisle: 24px; --sun: 160px; }
-  .top { padding-bottom: 0; }
-  .hud { width: 350px; height: 337px; }
-  .blur.ammo { left: 188px; top: 122px; width: 99px; height: 42px; }
-  .blur.mags { left: 293px; top: 122px; width: 42px; height: 42px; }
-  .blur.gun { left: 188px; top: 219px; width: 162px; height: 32px; }
-  .blur.main { left: 188px; top: 257px; width: 162px; height: 79px; }
-  .blur.pack { left: 160px; top: 257px; width: 22px; height: 79px; }
-  span.ammo, span.main { left: auto; bottom: auto; text-align: right; transform: translateY(-50%); }
-  span.ammo { right: 174px; top: 143px; }
-  span.main { right: 202px; top: 279px; width: 148px; white-space: normal; }
-  .guide { display: block; padding-top: 32px; }
-  nav { display: grid; grid-template-columns: repeat(3, 1fr); }
-  nav a:first-child { display: none; }
-  nav a.on:not(:hover, :focus-visible) { color: rgb(244 246 240 / .64); }
-  nav a.on:not(:hover)::before { background: none; }
-  .body { display: block; margin-top: 56px; }
-  .body > section + section { margin-top: 72px; }
-  .rows { padding: 19px 24px; }
-  .rows li { grid-template-columns: 220px minmax(0, 1fr); }
-  .rows li + li::before { left: calc(220px + var(--aisle)); }
-  footer { margin-top: 72px; }
+@media (max-width: 1059px) {
+  .name { display: block; }
+  .hud { margin-top: 40px; }
+  .two { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+  .pics > div { display: block; grid-row: auto; }
 }
 @media (max-width: 759px) {
-  :root { --edge: 20px; --sun: 130px; --dusk: .5; }
-  .top { display: flex; flex-direction: column; row-gap: 0; padding: 36px var(--edge) 0; }
-  .name { align-self: start; }
-  .hud { margin-top: 88px; align-self: start; }
-  .setup { margin-top: 32px; align-self: stretch; }
-  .take { flex-wrap: wrap; }
+  :root { --edge: 20px; }
+  body { font-size: 17px; line-height: 28px; }
+  h1 { margin: 0 0 0 -2px; font-size: 52px; line-height: 56px; }
+  h2 { font-size: 26px; line-height: 36px; }
+  h3 { font-size: 19px; line-height: 28px; }
+  .top { padding: 40px 0 48px; row-gap: 40px; }
+  .name p { margin-top: 16px; font-size: 18px; line-height: 30px; }
+  .name .mind { margin-top: 8px; font-size: 17px; line-height: 28px; }
+  .setup { padding: 20px; }
+  .take { flex-wrap: wrap; gap: 16px; }
   .get { width: 100%; }
-  .steps { --box: 64px; --pic: 36px; }
-  .cell { align-self: start; }
-  .cell::before { --a: 10px; }
-  .steps div { padding-left: 20px; }
-  nav { grid-template-columns: repeat(2, 1fr); }
-  nav a { padding-left: 12px; }
-  .two { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
-  .pics { row-gap: 48px; }
+  .steps { margin-top: 20px; }
+  .steps li { grid-template-columns: 26px minmax(0, 1fr); padding: 16px 0 17px; }
+  .steps li::before { font-size: 19px; line-height: 28px; }
+  .toc { padding: 32px 0 20px; }
+  .toc ol { display: block; }
+  .toc li:nth-child(3) a { border-bottom: 1px solid var(--rule); }
+  .toc a { font-size: 18px; padding: 11px 0 12px; }
+  main > section { padding: 47px 0 56px; }
+  main > section > h2 { column-gap: 14px; flex-wrap: wrap; }
+  .two { margin-top: 32px; }
   .rows li { display: block; }
-  .rows li > h3 + p { margin-top: 4px; }
-  .rows li + li::before { left: 0; }
-  .rows { padding: 15px 20px; }
-  footer { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .rows li > p { margin-top: 6px; }
+  .rows { margin-top: 24px; }
 }
-/* 휴대폰보다 넓고 태블릿보다 좁은 폭(크게 키운 창, 눕힌 휴대폰): 단추는 늘리지 않고, HUD는 게임처럼 오른쪽에 */
-@media (min-width: 560px) and (max-width: 759px) {
-  .hud { align-self: end; }
-  .take { flex-wrap: nowrap; }
-  .get { width: var(--nav); }
-}
-@media (min-width: 680px) and (max-width: 759px) { .hud { margin-top: 56px; } }      /* 이름표가 소개 글 옆에 선다 */
-/* 휴대폰: 그림은 1038p 화면에서 뽑은 것. F7 그림은 폭 500보다 좁으면 메뉴 코드가 잘라 그리므로 목록만 둔다 */
 @media (max-width: 599px) {
-  #values { padding-bottom: 0; }
-  .picks { width: auto; }
+  .hud { width: 350px; margin-top: 40px; }
+  figcaption b { font-size: 16px; }
+  figcaption span { font-size: 15px; line-height: 22px; }
+  span.arcs { left: 200px; top: 39px; }
+  span.ammo { top: 143px; } span.main { top: 278px; width: 140px; }
+  .host .note { top: 105px; width: 292px; }
+  .values { padding: 0; }
   .box { display: none; }
-  .pick > a { padding: 0 11px 0 12px; font-size: 17px; pointer-events: none; }
-  .pick:is(.on, :hover, :target) > a, .pick:is(.on, :hover, :target) > a::before { background: none; }
-  .tiles .blur { width: 346px; height: 70px; }
-  .tiles .band { top: 75px; height: 56px; }
-  .tiles .note::before { left: 201px; }
-  .host .blur { width: 292px; height: 70px; }
-  .host .low { top: 140px; }
-  .host .band { top: 214px; height: 56px; }
-  .host .note { width: 292px; top: 105px; }
-  .with .blur { left: 34px; top: 46px; width: 200px; height: 98px; }
-  .with .gauge { left: 0; width: 27px; }
-  .with .upper { top: 0; height: 39px; }
-  .without .blur { top: 46px; width: 200px; height: 45px; }
-  .without .upper { top: 0; height: 39px; }
+  .pick > a { padding: 8px 0 9px; pointer-events: none; }
+  .pick.on > a { background: none; color: var(--text); }
+  .pick.on > a::before { display: none; }
 }
 @media (max-width: 389px) {
-  :root { --edge: 17px; }
-  .steps { --box: 48px; --pic: 30px; }
-  .steps li { column-gap: 13px; }
-  .steps li::before { left: calc(var(--box) + 13px); }
-  .cell::before { --a: 8px; }
-  .hud { width: 286px; height: 276px; }
-  .blur.ammo { left: 154px; top: 100px; width: 81px; height: 34px; }
-  .blur.mags { left: 240px; top: 100px; width: 34px; height: 34px; }
-  .blur.gun { left: 154px; top: 179px; width: 132px; height: 27px; }
-  .blur.main { left: 154px; top: 211px; width: 132px; height: 65px; }
-  .blur.pack { left: 131px; top: 211px; width: 18px; height: 65px; }
-  span.ammo { right: 144px; top: 117px; }
-  span.main { right: 167px; top: 228px; width: 124px; }
-  nav a { font-size: 18px; }
-  .pick > a { font-size: 16px; white-space: nowrap; }
-  .tiles .blur { width: 282px; height: 58px; }
-  .tiles .band { top: 62px; height: 45px; }
-  .tiles .note::before { left: 163px; }
-  .host .blur { width: 237px; height: 57px; }
-  .host .low { top: 114px; }
-  .host .band { top: 175px; height: 45px; }
-  .host .note { width: 238px; top: 85.5px; line-height: 24px; }
-}
-
-/* round()를 모르는 옛 브라우저: 폭이 홀수인 창에서 반 픽셀 어긋날 뿐 짜임은 같다 */
-@supports not (width: round(down, 1px, 1px)) {
-  @media (min-width: 1366px) { :root { --edge: calc(50% - 664px); } }
-  @media (min-width: 1366px) and (max-width: 1399px) { :root { --edge: calc(50% - 648px); } }
+  .hud { width: 286px; }
+  span.arcs { left: 164px; top: 32px; } span.ammo { top: 117px; } span.main { top: 226px; width: 118px; }
+  .host .note { top: 85.5px; width: 238px; }
 }

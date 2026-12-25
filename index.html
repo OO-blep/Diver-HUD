@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diver HUD</title>
 <meta name="description" content="헬다이버즈 2의 화면 표시를 바꾸는 모드입니다. 받아서 설치하는 순서와 안 될 때 볼 것을 적었습니다.">
-<meta name="theme-color" content="#0a0e11">
+<meta name="theme-color" content="#15191c">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script src="menu.js" defer></script>
@@ -16,23 +16,20 @@
   <div class="name">
     <h1>Diver HUD</h1>
     <p>헬다이버즈 2의 화면 표시를 바꾸는 모드입니다.<br>탄약과 장비, 분대 상태를 새로 그립니다.</p>
-    <p class="mind">개인이 만든 비공식 모드입니다. <a href="#before">참고할 점</a></p>
-  </div>
-
-  <figure class="hud">
-    <i class="blur ammo"></i><i class="blur mags"></i><i class="blur gun"></i><i class="blur main"></i><i class="blur pack"></i>
-    <picture>
+    <p class="mind">개인이 만든 비공식 모드입니다. <a href="#faq">자주 묻는 질문</a></p>
+    <figure class="hud">
+      <picture>
       <source media="(max-width: 389px)" srcset="img/hud-s.webp, img/hud-s@2x.webp 2x, img/hud-s@3x.webp 3x" width="286" height="276">
-      <source media="(max-width: 999px)" srcset="img/hud-m.webp, img/hud-m@2x.webp 2x, img/hud-m@3x.webp 3x" width="350" height="337">
+      <source media="(max-width: 599px)" srcset="img/hud-m.webp, img/hud-m@2x.webp 2x, img/hud-m@3x.webp 3x" width="350" height="337">
       <img src="img/hud.webp" srcset="img/hud@2x.webp 2x" width="486" height="466" alt="Diver HUD의 예시. 조준점 양옆에 체력과 스태미나를 나타내는 두 호, 그 오른쪽 아래에 남은 탄 32발과 예비 탄창 5개, 맨 아래에 무기와 수류탄 3개, 각성제 4개, 스트라타젬 네 칸이 있다.">
     </picture>
-    <figcaption>
-      <span class="arcs"><b>체력과 스태미나</b>바뀔 때 나타났다가 접힙니다</span>
-      <span class="ammo"><b>탄약 위성</b>남은 탄과 예비 탄창</span>
-      <span class="main"><b>메인 패널</b>무기, 수류탄, 각성제, 스트라타젬 네&nbsp;칸</span>
-    </figcaption>
-  </figure>
-
+      <figcaption>
+        <span class="arcs"><b>체력과 스태미나</b>바뀔 때 나타났다가 접힙니다</span>
+        <span class="ammo"><b>탄약 위성</b>남은 탄과 예비 탄창</span>
+        <span class="main"><b>메인 패널</b>무기, 수류탄, 각성제, 스트라타젬 네&nbsp;칸</span>
+      </figcaption>
+    </figure>
+  </div>
   <section class="setup frame" id="setup">
     <h2 class="off">설치</h2>
     <div class="take">
@@ -42,31 +39,27 @@
     </div>
     <ol class="steps">
       <li>
-        <span class="cell"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 5h25l15 15v35H10z"/><text x="30" y="44">ZIP</text></svg></span>
         <div>
           <h3>설치 ZIP을 저장합니다</h3>
           <p>받은 <b>Diver-HUD-Setup.exe</b>를 실행해 구성을 고르고 저장합니다.</p>
         </div>
       </li>
       <li>
-        <span class="cell"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 5h10l10 10v25H20zM5 30h5v20h40V30h5v25H5z"/></svg></span>
         <div>
           <h3>아스널에 추가합니다</h3>
           <p>아스널은 모드 관리 프로그램입니다. 압축을 풀지 말고 ZIP 그대로 넣습니다.</p>
         </div>
       </li>
       <li>
-        <span class="cell"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M5 5h50v23H5z"/><path opacity=".5" d="M5 32h50v23H5z"/><text x="30" y="22.5">HUD</text><text x="30" y="49.5" class="on">Chef</text></svg></span>
         <div>
           <h3>목록 순서를 맞춥니다</h3>
           <p>로더(Chef)를 맨 아래, HUD를 그 위에 둡니다.</p>
           <p><a href="https://github.com/Th3chef/Chef-Shared-Loader/releases/tag/v1.5.4">Chef&nbsp;Shared&nbsp;Loader 1.5.4&nbsp;받기</a></p>
-          <p class="aside">아스널에서 <b>First mod has the highest priority</b>를 골랐다면 반대로 놓습니다.</p>
-          <p>MDL3를 함께 쓰려면 <a href="https://www.nexusmods.com/helldivers2/mods/18398">Chef&nbsp;Hand-off for&nbsp;MDL3</a>도 설치합니다. <a href="#no-f7">놓는 순서</a></p>
+          <p>아스널에서 <b>First mod has the highest priority</b>를 골랐다면 반대로 놓습니다.</p>
+          <p>MDL3를 함께 쓰려면 <a href="https://www.nexusmods.com/helldivers2/mods/18398">Chef&nbsp;Hand-off for&nbsp;MDL3</a>도 설치합니다. <a href="#no-f7">놓는&nbsp;순서</a></p>
         </div>
       </li>
       <li>
-        <span class="cell"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M5 5h50v50H5z"/><text x="30" y="39" class="key">F7</text></svg></span>
         <div>
           <h3>게임에서 F7을 누릅니다</h3>
           <p><a href="#values">첫 화면에 나온 값</a>대로 게임의 HUD 옵션을 맞춥니다.</p>
@@ -76,103 +69,97 @@
   </section>
 </header>
 
-<div class="guide">
-  <nav class="frame" aria-label="찾아보기">
-    <a href="#setup">설치</a>
-    <a href="#squad">분대 표시</a>
-    <a href="#values">F7 첫 화면의 값</a>
-    <a href="#helper">스크린 헬퍼</a>
-    <a href="#before">참고할 점</a>
-    <a href="#trouble">안 될 때</a>
-    <a href="#change">바꾸기와 지우기</a>
-  </nav>
+<nav class="toc" aria-labelledby="toc">
+  <h2 id="toc">목차</h2>
+  <ol>
+    <li><a href="#squad"><i>1</i>분대 표시 두 방식</a></li>
+    <li><a href="#values"><i>2</i>F7 첫 화면의 값</a></li>
+    <li><a href="#helper"><i>3</i>스크린 헬퍼</a></li>
+    <li><a href="#change"><i>4</i>바꾸기와 지우기</a></li>
+    <li><a href="#faq"><i>5</i>자주 묻는 질문</a></li>
+    <li><a href="#trouble"><i>6</i>안 될 때</a></li>
+  </ol>
+</nav>
 
-  <main class="body">
-    <section id="squad">
-      <h2>분대 표시 두 방식</h2>
-      <p class="lead">구성기에서 설치 ZIP을 저장할 때 하나를 고릅니다. 호스트는 방장을 뜻합니다.</p>
-      <div class="two pics">
-        <div class="tiles">
-          <h3>분대 패널만 <small>기본</small></h3>
-          <p>분대원 줄을 모두 Diver HUD의 가로 패널 하나로 바꿉니다.</p>
-          <div class="shot">
-            <p class="note">다른 사람 방에서는 3번처럼 호스트의 탄창과 배낭 칸이 비어 있습니다.</p>
-            <div class="pic"><i class="blur"></i><i class="blur band"></i>
-          <picture>
+<main>
+  <section id="squad">
+    <h2><i>1</i>분대 표시 두 방식</h2>
+    <p class="lead">구성기에서 설치 ZIP을 저장할 때 하나를 고릅니다. 호스트는 방장을 뜻합니다.</p>
+    <div class="two pics">
+      <div class="tiles">
+        <h3>분대 패널만 <small>기본</small></h3>
+        <p>분대원 줄을 모두 Diver HUD의 가로 패널 하나로 바꿉니다.</p>
+        <div><div class="pic"><picture>
             <source media="(max-width: 389px)" srcset="img/tiles-s.webp, img/tiles-s@2x.webp 2x, img/tiles-s@3x.webp 3x" width="283" height="107">
             <source media="(max-width: 599px)" srcset="img/tiles-m.webp, img/tiles-m@2x.webp 2x, img/tiles-m@3x.webp 3x" width="346" height="131">
             <img src="img/tiles.webp" srcset="img/tiles@2x.webp 2x" width="480" height="182" alt="분대 패널만 방식의 예시. 분대원 세 사람의 체력과 수류탄, 각성제, 탄창, 배낭이 가로로 나란히 놓이고, 3번인 호스트의 탄창과 배낭 칸은 비어 있다. 아래 띠에 분대의 부스터가 보인다.">
           </picture></div>
-          </div>
-          <dl class="why">
-            <dt>언제</dt><dd>대부분은 이쪽이면 됩니다. 내가 방을 열거나, MDL3와 HD2&nbsp;Data&nbsp;Hub를 함께 쓸 때 빈 칸 없이 모두 나옵니다.</dd>
-          </dl>
-        </div>
-        <div class="host">
-          <h3>호스트만 제외</h3>
-          <p>호스트 줄은 게임 화면 그대로 두고, 나머지 분대원 줄만 세로로 쌓습니다.</p>
-          <div class="shot">
-            <div class="pic"><i class="blur"></i><i class="blur low"></i><i class="blur band"></i>
-          <picture>
+        <p class="note">다른 사람 방에서는 3번처럼 호스트의 탄창과 배낭 칸이 비어 있습니다.</p></div>
+        <dl class="why">
+          <div><dt>언제</dt><dd>대부분은 이쪽이면 됩니다. 내가 방을 열거나, MDL3와 HD2&nbsp;Data&nbsp;Hub를 함께 쓸 때 빈 칸 없이 모두 나옵니다.</dd></div>
+        </dl>
+      </div>
+      <div class="host">
+        <h3>호스트만 제외</h3>
+        <p>호스트 줄은 게임 화면 그대로 두고, 나머지 분대원 줄만 세로로 쌓습니다.</p>
+        <div class="pic"><picture>
             <source media="(max-width: 389px)" srcset="img/host-s.webp, img/host-s@2x.webp 2x, img/host-s@3x.webp 3x" width="238" height="221">
             <source media="(max-width: 599px)" srcset="img/host-m.webp, img/host-m@2x.webp 2x, img/host-m@3x.webp 3x" width="292" height="271">
             <img src="img/host.webp" srcset="img/host@2x.webp 2x" width="404" height="375" alt="호스트만 제외 방식의 예시. 분대원 줄 둘이 위아래로 놓이고, 그 사이 호스트의 자리는 비어 있다. 맨 아래 띠에 분대의 부스터가 보인다.">
           </picture>
-            <p class="note">이 자리에 게임의 호스트 줄이 나옵니다.</p></div>
-          </div>
-          <dl class="why">
-            <dt>언제</dt><dd>네트워크 끊어짐이 계속 일어나면 이 방식을 쓰세요.</dd>
-            <dt>왜</dt><dd>HUD가 호스트의 상태를 읽지 않습니다.</dd>
-          </dl>
-        </div>
+        <p class="note">이 자리에 게임의 호스트 줄이 나옵니다.</p></div>
+        <dl class="why">
+          <div><dt>언제</dt><dd>네트워크 끊어짐이 계속 일어나면 이 방식을 쓰세요.</dd></div>
+          <div><dt>왜</dt><dd>HUD가 호스트의 상태를 읽지 않습니다.</dd></div>
+        </dl>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="values">
-      <h2>F7 첫 화면의 값</h2>
-      <p class="lead">게임 옵션의 HUD 항목을 이 값대로 맞춥니다. 맨 아래 줄은 스크린 헬퍼가 지원하는 해상도입니다.</p>
-      <ul class="picks frame">
-        <li class="pick on" id="value-1"><a href="#value-1"><span>스트라타젬 표시</span><b>헤더 숨기기</b></a><div class="box frame"><img loading="lazy" src="img/f7-1.webp" srcset="img/f7-1@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 스트라타젬 표시 미리보기. 네 칸에 쿨다운 중, 남은 초, 오는 중, 준비됨이라는 이름표가 이어져 있다."></div></li>
-        <li class="pick" id="value-2"><a href="#value-2"><span>체력 표시</span><b>숨기기</b></a><div class="box frame"><img loading="lazy" src="img/f7-2.webp" srcset="img/f7-2@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 체력 표시 미리보기. 왼쪽 호가 체력, 오른쪽 호가 스태미나다."></div></li>
-        <li class="pick" id="value-3"><a href="#value-3"><span>무기 상태 표시</span><b>표시</b></a><div class="box frame"><img loading="lazy" src="img/f7-3.webp" srcset="img/f7-3@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 무기 상태 표시 미리보기. 탄약 위성에 남은 탄, 발사 모드, 남은 탄창이라는 이름표가 이어져 있다."></div></li>
-        <li class="pick" id="value-4"><a href="#value-4"><span>스태미나 표시</span><b>숨기기</b></a><div class="box frame"><img loading="lazy" src="img/f7-4.webp" srcset="img/f7-4@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 스태미나 표시 미리보기. 왼쪽 호가 체력, 오른쪽 호가 스태미나다."></div></li>
-        <li class="pick" id="value-5"><a href="#value-5"><span>네임플레이트 표시</span><b>지도에만</b></a><div class="box frame"><img loading="lazy" src="img/f7-5.webp" srcset="img/f7-5@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 네임플레이트 표시 미리보기. 분대원 표식이 평소에는 헬멧과 번호로, 조준 중에는 점과 거리로 보인다."></div></li>
-        <li class="pick" id="value-6"><a href="#value-6"><span>HUD 커브</span><b>0.0</b></a><div class="box frame"><img loading="lazy" src="img/f7-6.webp" srcset="img/f7-6@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 HUD 커브 미리보기. 메인 패널이 보인다."></div></li>
-        <li class="pick" id="value-7"><a href="#value-7"><span>HUD 크기</span><b>1.00</b></a><div class="box frame"><img loading="lazy" src="img/f7-7.webp" srcset="img/f7-7@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 HUD 크기 미리보기. 메인 패널이 보인다."></div></li>
-        <li class="pick" id="value-8"><a href="#value-8"><span>HUD 가장자리 오프셋</span><b>0.00</b></a><div class="box frame"><img loading="lazy" src="img/f7-8.webp" srcset="img/f7-8@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 HUD 가장자리 오프셋 미리보기. 분대 패널과 부스터 띠에 이름표가 이어져 있다."></div></li>
-        <li class="pick" id="value-9"><a href="#value-9"><span>HUD 배경 불투명도</span><b>높음</b></a><div class="box frame"><img loading="lazy" src="img/f7-9.webp" srcset="img/f7-9@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 HUD 배경 불투명도 미리보기. 분대 패널과 부스터 띠에 이름표가 이어져 있다."></div></li>
-        <li class="pick" id="value-10"><a href="#value-10"><span>화면 도우미 해상도</span><b>FHD, QHD, 4K</b></a><div class="box frame"><img loading="lazy" src="img/f7-10.webp" srcset="img/f7-10@2x.webp 2x" width="532" height="376" alt="F7 메뉴의 화면 도우미 해상도 미리보기. 1920 x 1080, 2560 x 1440, 3840 x 2160 화면 가운데 지금 화면이 노랗다."></div></li>
+  <section id="values">
+    <h2><i>2</i>F7 첫 화면의 값</h2>
+    <p class="lead">게임 옵션의 HUD 항목을 이 값대로 맞춥니다. 맨 아래 줄은 스크린 헬퍼가 지원하는 해상도입니다.</p>
+    <div class="values">
+      <ul class="picks">
+        <li class="pick on"><a href="#values"><span>스트라타젬 표시</span><b>헤더 숨기기</b></a><div class="box frame"><img loading="lazy" src="img/f7-1.webp" srcset="img/f7-1@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 스트라타젬 표시 미리보기. 네 칸에 쿨다운 중, 남은 초, 오는 중, 준비됨이라는 이름표가 이어져 있다."></div></li>
+        <li class="pick"><a href="#values"><span>체력 표시</span><b>숨기기</b></a><div class="box frame"><img loading="lazy" src="img/f7-2.webp" srcset="img/f7-2@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 체력 표시 미리보기. 왼쪽 호가 체력, 오른쪽 호가 스태미나다."></div></li>
+        <li class="pick"><a href="#values"><span>무기 상태 표시</span><b>표시</b></a><div class="box frame"><img loading="lazy" src="img/f7-3.webp" srcset="img/f7-3@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 무기 상태 표시 미리보기. 탄약 위성에 남은 탄, 발사 모드, 남은 탄창이라는 이름표가 이어져 있다."></div></li>
+        <li class="pick"><a href="#values"><span>스태미나 표시</span><b>숨기기</b></a><div class="box frame"><img loading="lazy" src="img/f7-4.webp" srcset="img/f7-4@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 스태미나 표시 미리보기. 왼쪽 호가 체력, 오른쪽 호가 스태미나다."></div></li>
+        <li class="pick"><a href="#values"><span>네임플레이트 표시</span><b>지도에만</b></a><div class="box frame"><img loading="lazy" src="img/f7-5.webp" srcset="img/f7-5@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 네임플레이트 표시 미리보기. 분대원 표식이 평소에는 헬멧과 번호로, 조준 중에는 점과 거리로 보인다."></div></li>
+        <li class="pick"><a href="#values"><span>HUD 커브</span><b>0.0</b></a><div class="box frame"><img loading="lazy" src="img/f7-6.webp" srcset="img/f7-6@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 HUD 커브 미리보기. 메인 패널이 보인다."></div></li>
+        <li class="pick"><a href="#values"><span>HUD 크기</span><b>1.00</b></a><div class="box frame"><img loading="lazy" src="img/f7-7.webp" srcset="img/f7-7@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 HUD 크기 미리보기. 메인 패널이 보인다."></div></li>
+        <li class="pick"><a href="#values"><span>HUD 가장자리 오프셋</span><b>0.00</b></a><div class="box frame"><img loading="lazy" src="img/f7-8.webp" srcset="img/f7-8@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 HUD 가장자리 오프셋 미리보기. 분대 패널과 부스터 띠에 이름표가 이어져 있다."></div></li>
+        <li class="pick"><a href="#values"><span>HUD 배경 불투명도</span><b>높음</b></a><div class="box frame"><img loading="lazy" src="img/f7-9.webp" srcset="img/f7-9@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 HUD 배경 불투명도 미리보기. 분대 패널과 부스터 띠에 이름표가 이어져 있다."></div></li>
+        <li class="pick"><a href="#values"><span>화면 도우미 해상도</span><b>FHD, QHD, 4K</b></a><div class="box frame"><img loading="lazy" src="img/f7-10.webp" srcset="img/f7-10@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 화면 도우미 해상도 미리보기. 1920 x 1080, 2560 x 1440, 3840 x 2160 화면 가운데 지금 화면이 노랗다."></div></li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section id="helper">
-      <h2>스크린 헬퍼 <small>선택</small></h2>
-      <p class="lead">HUD와 따로 실행하는 Windows 프로그램입니다. 게임 메뉴에서는 ‘화면 도우미’라고 나옵니다.</p>
-      <p>화면은 이 PC에서만 읽고 밖으로 보내지 않습니다.</p>
-      <p>MDL3를 함께 쓰면 쿨다운은 HD2&nbsp;Data&nbsp;Hub에서 받고, 스크린 헬퍼는 교란기처럼 허브에 없는 것만 확인합니다.</p>
-      <div class="two pics">
-        <div class="with">
-          <h3>쓸 때 <small>프리셋 기본</small></h3>
-          <p>임무에서 스트라타젬 목록을 잠깐 열어 두면, 화면에 나온 남은 시간을 읽어 HUD 네&nbsp;칸의 쿨다운을 맞춥니다. 재보급 시간과 배낭 정보도 확인합니다.</p>
-          <div class="shot"><div class="pic"><i class="blur upper"></i><i class="blur"></i><i class="blur gauge"></i>
-          <picture>
+  <section id="helper">
+    <h2><i>3</i>스크린 헬퍼 <small>선택</small></h2>
+    <p class="lead">HUD와 따로 실행하는 Windows 프로그램입니다. 게임 메뉴에서는 ‘화면 도우미’라고 나옵니다. 화면은 이 PC에서만 읽고 밖으로 보내지 않습니다.</p>
+    <p class="lead">MDL3를 함께 쓰면 쿨다운은 HD2&nbsp;Data&nbsp;Hub에서 받고, 스크린 헬퍼는 교란기처럼 허브에 없는 것만 확인합니다.</p>
+    <div class="two pics">
+      <div class="with">
+        <h3>쓸 때 <small>프리셋 기본</small></h3>
+        <p>임무에서 스트라타젬 목록을 잠깐 열어 두면, 화면에 나온 남은 시간을 읽어 HUD 네&nbsp;칸의 쿨다운을 맞춥니다. 재보급 시간과 배낭 정보도 확인합니다.</p>
+        <div class="pic"><picture>
             <source media="(max-width: 389px)" srcset="img/with-m.webp, img/with-m@2x.webp 2x, img/with-m@3x.webp 3x" width="235" height="144">
             <source media="(max-width: 599px)" srcset="img/with-m.webp, img/with-m@2x.webp 2x, img/with-m@3x.webp 3x" width="235" height="144">
             <img src="img/with.webp" srcset="img/with@2x.webp 2x" width="380" height="235" alt="스크린 헬퍼를 쓸 때의 메인 패널 예시. 무기, 수류탄 3개, 각성제 4개 아래에 스트라타젬 네 칸이 있고, 왼쪽에 재보급 게이지가 세로로 서 있다.">
-          </picture></div></div>
-        </div>
-        <div class="without">
-          <h3>쓰지 않을 때 <small>프리셋 기본 (도우미 X)</small></h3>
-          <p>없어도 HUD는 작동합니다. <b>F7&nbsp;→ 화면&nbsp;구성 → 프리셋</b>에서 고르면 네 칸과 게이지가 꺼집니다.</p>
-          <div class="shot"><div class="pic"><i class="blur upper"></i><i class="blur"></i>
-          <picture>
+          </picture></div>
+      </div>
+      <div class="without">
+        <h3>쓰지 않을 때 <small>프리셋 기본 (도우미 X)</small></h3>
+        <p>없어도 HUD는 작동합니다. <b>F7&nbsp;→ 화면&nbsp;구성 → 프리셋</b>에서 고르면 네 칸과 게이지가 꺼집니다.</p>
+        <div class="pic"><picture>
             <source media="(max-width: 389px)" srcset="img/without-m.webp, img/without-m@2x.webp 2x, img/without-m@3x.webp 3x" width="201" height="91">
             <source media="(max-width: 599px)" srcset="img/without-m.webp, img/without-m@2x.webp 2x, img/without-m@3x.webp 3x" width="201" height="91">
             <img src="img/without.webp" srcset="img/without@2x.webp 2x" width="325" height="149" alt="스크린 헬퍼를 쓰지 않을 때의 메인 패널 예시. 무기와 수류탄 3개, 각성제 4개만 있고 스트라타젬 칸과 재보급 게이지는 없다.">
-          </picture></div></div>
-        </div>
+          </picture></div>
       </div>
-      <div class="two run">
+    </div>
+    <div class="two run">
         <div>
           <h3>설치와 실행</h3>
           <ol class="plain">
@@ -193,40 +180,16 @@
           <p class="fine">4K는 지원 대상이지만 실제 게임에서의 확인은 아직 끝나지 않았습니다.</p>
         </div>
       </div>
-    </section>
+    
+  </section>
 
-    <section id="before">
-      <h2>참고할 점</h2>
-      <div class="two">
-        <div>
-          <h3>개인이 만든 비공식 모드입니다</h3>
-          <p>Arrowhead가 만들거나 지원하는 모드는 아닙니다. 게임이 패치되면 새 판이 나올 때까지 작동하지 않을 수 있습니다. <a href="https://steamcommunity.com/games/553850/announcements/detail/708913968494674981">모드에&nbsp;관한&nbsp;공지</a></p>
-        </div>
-        <div>
-          <h3>멀티플레이 연결을 살펴보고 있습니다</h3>
-          <p>플레이 중 연결이 끊긴 적이 있습니다. 원인은 아직 확인하고 있습니다. 끊어짐이 계속 일어나면 ‘<a href="#squad">호스트만&nbsp;제외</a>’를 쓰세요.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="trouble">
-      <h2>안 될 때</h2>
-      <ul class="rows frame">
-        <li id="no-builder"><h3>구성기가 열리지 않습니다</h3><p>받은 파일이 온전한지, Windows에 .NET&nbsp;Framework&nbsp;4.8 이상이 설치되어 있는지 확인합니다.</p></li>
-        <li id="no-f7"><h3>F7이 열리지 않습니다</h3><p>아스널 목록에서 Chef가 맨 아래, HUD가 그 위인지 봅니다. 예전 Diver&nbsp;HUD가 함께 켜져 있으면 끕니다.</p><p>MDL3를 함께 쓸 때는 Chef&nbsp;Hand-off for&nbsp;MDL3를 넣었는지, 아래부터 MDL3, Chef, HUD, Hand-off 순서인지 봅니다.</p></li>
-        <li id="no-panel"><h3>메인 패널이 보이지 않습니다</h3><p>메인 패널은 임무에 들어가야 보입니다. 임무에서도 없으면 <b>F7&nbsp;→ 화면&nbsp;구성 → 메인&nbsp;패널</b>을 켭니다.</p><p>스트라타젬 네 칸만 없으면 <b>F7&nbsp;→ 패널 → 스트라타젬&nbsp;칸</b>을 켭니다.</p></li>
-        <li id="wrong-time"><h3>남은 시간이 맞지 않습니다</h3><p>임무에서 스트라타젬 호출 목록을 잠시 펼쳐 둡니다. 스크린 헬퍼를 쓴다면 Windows 트레이에서 실행 중인지 봅니다.</p></li>
-      </ul>
-    </section>
-
-    <section id="change">
-      <h2>바꾸기와 지우기</h2>
-      <div class="two">
+  <section id="change">
+    <h2><i>4</i>바꾸기와 지우기</h2>
+    <div class="two">
         <div>
           <h3>새 판으로 바꿀 때</h3>
           <ol class="plain">
             <li>아스널에서 예전 Diver HUD를 빼고 새 ZIP을 넣습니다.</li>
-            <li>HUD-Bottom-Cut을 따로 넣었다면 그것도 뺍니다. 새 ZIP에 들어 있습니다.</li>
             <li>배포한 뒤 게임을 다시 시작합니다.</li>
           </ol>
         </div>
@@ -239,14 +202,34 @@
           </ol>
         </div>
       </div>
-    </section>
+    
+  </section>
 
-    <footer>
-      <p>Diver HUD 1.5.56 · r902</p>
-      <p>Arrowhead Game Studios와 관계없는 개인 제작 모드입니다. 그림은 실제 HUD 코드로 그린 예시입니다. 배경은 직접 그렸습니다. 글꼴은 <a href="font/LICENSE.txt">Pretendard를 줄인 것</a>입니다.</p>
-    </footer>
-  </main>
-</div>
+  <section id="faq">
+    <h2><i>5</i>자주 묻는 질문</h2>
+    <ul class="rows">
+      <li><h3>공식 모드인가요?</h3><p>아닙니다. 개인이 만든 비공식 모드이고, Arrowhead가 만들거나 지원하지 않습니다. <a href="https://steamcommunity.com/games/553850/announcements/detail/708913968494674981">모드에&nbsp;관한&nbsp;공지</a></p></li>
+      <li><h3>게임이 패치되면 어떻게 되나요?</h3><p>새 판이 나올 때까지 작동하지 않을 수 있습니다.</p></li>
+      <li><h3>멀티플레이 연결이 끊기나요?</h3><p>플레이 중 연결이 끊긴 적이 있습니다. 원인은 아직 확인하고 있습니다. 끊어짐이 계속 일어나면 ‘<a href="#squad">호스트만&nbsp;제외</a>’를 쓰세요.</p></li>
+      <li><h3>스크린 헬퍼가 꼭 필요한가요?</h3><p>없어도 HUD는 작동합니다. 쓸 때와 쓰지 않을 때의 차이는 <a href="#helper">스크린&nbsp;헬퍼</a>에 있습니다.</p></li>
+    </ul>
+  </section>
+
+  <section id="trouble">
+    <h2><i>6</i>안 될 때</h2>
+    <ul class="rows">
+        <li id="no-builder"><h3>구성기가 열리지 않습니다</h3><p>받은 파일이 온전한지, Windows에 .NET&nbsp;Framework&nbsp;4.8 이상이 설치되어 있는지 확인합니다.</p></li>
+        <li id="no-f7"><h3>F7이 열리지 않습니다</h3><p>아스널 목록에서 Chef가 맨 아래, HUD가 그 위인지 봅니다. 예전 Diver&nbsp;HUD가 함께 켜져 있으면 끕니다.</p><p>MDL3를 함께 쓸 때는 Chef&nbsp;Hand-off for&nbsp;MDL3를 넣었는지, 아래부터 MDL3, Chef, HUD, Hand-off 순서인지 봅니다.</p></li>
+        <li id="no-panel"><h3>메인 패널이 보이지 않습니다</h3><p>메인 패널은 임무에 들어가야 보입니다. 임무에서도 없으면 <b>F7&nbsp;→ 화면&nbsp;구성 → 메인&nbsp;패널</b>을 켭니다.</p><p>스트라타젬 네 칸만 없으면 <b>F7&nbsp;→ 패널 → 스트라타젬&nbsp;칸</b>을 켭니다.</p></li>
+        <li id="wrong-time"><h3>남은 시간이 맞지 않습니다</h3><p>임무에서 스트라타젬 호출 목록을 잠시 펼쳐 둡니다. 스크린 헬퍼를 쓴다면 Windows 트레이에서 실행 중인지 봅니다.</p></li>
+      </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Diver HUD 1.5.56 · r902</p>
+  <p>Arrowhead Game Studios와 관계없는 개인 제작 모드입니다. 그림은 실제 HUD 코드로 그린 예시입니다. 글꼴은 <a href="font/LICENSE.txt">Pretendard를 줄인 것</a>입니다.</p>
+</footer>
 
 </body>
 </html>
