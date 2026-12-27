@@ -45,7 +45,7 @@
     <h2 class="off">설치</h2>
     <div class="take">
       <a class="get" href="https://github.com/OO-blep/Diver-HUD/releases/latest/download/Diver-HUD-Setup.exe">설치 구성기 받기</a>
-      <p>1.5.73 · r919<br>Windows용</p>
+      <p>1.5.75 · r921<br>Windows용</p>
       <p class="also"><a href="#helper">스크린&nbsp;헬퍼</a>(선택)도<br>여기서 저장합니다</p>
     </div>
     <ol class="steps">
@@ -107,7 +107,7 @@
           </picture></div>
         <p class="note">다른 사람 방에서는 3번처럼 호스트의 탄창과 배낭 칸이 비어 있습니다.</p></div>
         <dl class="why">
-          <div><dt>언제</dt><dd>대부분은 이쪽이면 됩니다. 내가 방을 열거나, MDL3와 HD2&nbsp;Data&nbsp;Hub를 함께 쓸 때 빈 칸 없이 모두 나옵니다.</dd></div>
+          <div><dt>언제</dt><dd>대부분은 이쪽이면 됩니다. 내가 방을 열거나, MDL3와 HD2&nbsp;Data&nbsp;Hub를 함께 쓸 때 빈 칸 없이 모두 나옵니다. MDL3를 함께 쓰면 번호 앞에 이름의 첫 글자도 붙습니다.</dd></div>
         </dl>
       </div>
       <div class="host">
@@ -130,6 +130,7 @@
   <section id="values">
     <h2><i>2</i>F7 첫 화면의 값</h2>
     <p class="lead">게임 옵션의 HUD 항목을 이 값대로 맞춥니다. 맨 아래 줄은 스크린 헬퍼가 지원하는 해상도입니다.</p>
+    <p class="lead">Diver HUD는 16:9 화면을 기준으로 만들었습니다. 21:9, 32:9, 16:10 화면은 베타로 지원하며 위치가 조금 다를 수 있습니다.</p>
     <div class="values">
       <ul class="picks">
         <li class="pick on"><a href="#values"><span>스트라타젬 표시</span><b>헤더 숨기기</b></a><div class="box frame"><img loading="lazy" src="img/f7-1.webp" srcset="img/f7-1@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 스트라타젬 표시 미리보기. 네 칸에 쿨다운 중, 남은 초, 오는 중, 준비됨이라는 이름표가 이어져 있다."></div></li>
@@ -141,7 +142,7 @@
         <li class="pick"><a href="#values"><span>HUD 크기</span><b>1.00</b></a><div class="box frame"><img loading="lazy" src="img/f7-7.webp" srcset="img/f7-7@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 HUD 크기 미리보기. 메인 패널이 보인다."></div></li>
         <li class="pick"><a href="#values"><span>HUD 가장자리 오프셋</span><b>0.00</b></a><div class="box frame"><img loading="lazy" src="img/f7-8.webp" srcset="img/f7-8@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 HUD 가장자리 오프셋 미리보기. 분대 패널과 부스터 띠에 이름표가 이어져 있다."></div></li>
         <li class="pick"><a href="#values"><span>HUD 배경 불투명도</span><b>높음</b></a><div class="box frame"><img loading="lazy" src="img/f7-9.webp" srcset="img/f7-9@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 HUD 배경 불투명도 미리보기. 분대 패널과 부스터 띠에 이름표가 이어져 있다."></div></li>
-        <li class="pick"><a href="#values"><span>화면 도우미 해상도</span><b>FHD, QHD, 4K</b></a><div class="box frame"><img loading="lazy" src="img/f7-10.webp" srcset="img/f7-10@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 화면 도우미 해상도 미리보기. 1920 x 1080, 2560 x 1440, 3840 x 2160 화면 가운데 지금 화면이 노랗다."></div></li>
+        <li class="pick"><a href="#values"><span>화면 도우미 해상도</span><b>FHD, QHD, 4K</b></a><div class="box frame"><img loading="lazy" src="img/f7-10.webp" srcset="img/f7-10@2x.webp 2x" width="532" height="481" alt="F7 메뉴의 화면 도우미 해상도 미리보기. 윗줄에 16:9인 FHD, QHD, 4K, 아랫줄에 베타인 16:10, 21:9, 32:9 칸이 있고 지금 화면의 칸이 노랗다."></div></li>
       </ul>
     </div>
   </section>
@@ -188,7 +189,7 @@
             <div><dt>스트라타젬 표시</dt><dd>헤더 숨기기</dd></div>
             <div><dt>무기 상태 표시</dt><dd>표시</dd></div>
           </dl>
-          <p class="fine">4K는 지원 대상이지만 실제 게임에서의 확인은 아직 끝나지 않았습니다.</p>
+          <p class="fine">21:9, 32:9, 16:10 화면은 베타라 남은 시간을 읽지 못할 수 있습니다. 이 화면들과 4K는 실제 게임에서의 확인이 아직 끝나지 않았습니다.</p>
         </div>
       </div>
     
@@ -232,13 +233,14 @@
         <li id="no-builder"><h3>구성기가 열리지 않습니다</h3><p>받은 파일이 온전한지, Windows에 .NET&nbsp;Framework&nbsp;4.8 이상이 설치되어 있는지 확인합니다.</p></li>
         <li id="no-f7"><h3>F7이 열리지 않습니다</h3><p>아스널 목록에서 Chef가 맨 아래, HUD가 그 위인지 봅니다. 예전 Diver&nbsp;HUD가 함께 켜져 있으면 끕니다.</p><p>MDL3를 함께 쓸 때는 Chef&nbsp;Hand-off for&nbsp;MDL3를 넣었는지, 아래부터 MDL3, Chef, HUD, Hand-off 순서인지 봅니다.</p></li>
         <li id="no-panel"><h3>메인 패널이 보이지 않습니다</h3><p>메인 패널은 임무에 들어가야 보입니다. 임무에서도 없으면 <b>F7&nbsp;→ 화면&nbsp;구성 → 메인&nbsp;패널</b>을 켭니다.</p><p>스트라타젬 네 칸만 없으면 <b>F7&nbsp;→ 패널 → 스트라타젬&nbsp;칸</b>을 켭니다.</p></li>
+        <li id="ratio"><h3>21:9, 32:9, 16:10 화면에서 위치가 어긋납니다</h3><p>게임의 HUD&nbsp;크기 1.00, HUD&nbsp;커브 0.0, HUD&nbsp;가장자리&nbsp;오프셋 0.00인지 먼저 봅니다. 그래도 어긋나면 아직 맞추지 못한 화면일 수 있습니다.</p></li>
         <li id="wrong-time"><h3>남은 시간이 맞지 않습니다</h3><p>임무에서 스트라타젬 호출 목록을 잠시 펼쳐 둡니다. 스크린 헬퍼를 쓴다면 Windows 트레이에서 실행 중인지 봅니다.</p></li>
       </ul>
   </section>
 </main>
 
 <footer>
-  <p>Diver HUD 1.5.73 · r919</p>
+  <p>Diver HUD 1.5.75 · r921</p>
   <p>Arrowhead Game Studios와 관계없는 개인 제작 모드입니다. 그림은 실제 HUD 코드로 그린 예시입니다. 글꼴은 <a href="font/LICENSE.txt">Pretendard를 줄인 것</a>입니다.</p>
 </footer>
 
